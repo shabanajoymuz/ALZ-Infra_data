@@ -1,0 +1,56 @@
+# Data Services Configuration
+
+environment        = "production"
+location          = "France Central"
+foundation_rg_key = "rg1"
+
+# Cross-subscription configuration
+management_subscription_id           = "12345678-1234-1234-1234-123456789012"  # Replace with actual management subscription ID
+connectivity_subscription_id         = "87654321-4321-4321-4321-210987654321"  # Replace with actual connectivity subscription ID
+management_log_analytics_workspace_name = "law-management-prod-frc-01"          # Replace with actual Log Analytics workspace name
+management_resource_group_name       = "rg-management-prod-frc-01"              # Replace with actual management resource group
+connectivity_dns_resource_group_name = "rg-connectivity-dns-prod-frc-01"       # Replace with actual DNS resource group
+
+# Enable Fabric when available in your region
+enable_fabric = false
+fabric_capacity_sku = "F2"
+fabric_admin_members = [
+  # "user1@company.com",
+  # "user2@company.com"
+]
+
+# Allow specific IP ranges to access storage account
+# Add your organization's IP ranges here
+allowed_ip_ranges = [
+  # "203.0.113.0/24",  # Example: Office network
+  # "198.51.100.0/24"  # Example: VPN network
+]
+
+# Log retention period (adjust based on compliance requirements)
+log_retention_days = 90
+
+# Common tags applied to all resources
+common_tags = {
+  Environment   = "production"
+  Project      = "data-analytics"
+  ManagedBy    = "terraform"
+  Team         = "data-engineering"
+  CostCenter   = "IT-Analytics"
+  Owner        = "data-team@company.com"
+}
+
+# Storage account configuration
+storage_account_config = {
+  account_tier             = "Standard"
+  account_replication_type = "GRS"  # Geographic redundancy for production
+  enable_large_file_share  = true
+  enable_https_traffic     = true
+  min_tls_version         = "TLS1_2"
+}
+
+# Monitoring configuration
+monitoring_config = {
+  log_analytics_sku        = "PerGB2018"
+  application_insights_type = "web"
+  enable_alerting          = true
+}
